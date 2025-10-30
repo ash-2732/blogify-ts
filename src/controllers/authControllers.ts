@@ -40,8 +40,6 @@ export const registerUser = async ( req: Request , res: Response ) => {
                 email
             }
         });
-
-
     } catch (error) {
         console.log(error);
         return res.status(500).json({ message: 'Internal Server Error' });
@@ -81,8 +79,11 @@ export const loginUser = async ( req: Request , res: Response ) => {
 
         return res.status(201).json({
             token,
-            name: user.name,
-            email: user.email
+            user:{
+                id: String(user._id),
+                name: user.name,
+                email: user.email
+            }
         });
     } catch (error) {
         console.log(error);

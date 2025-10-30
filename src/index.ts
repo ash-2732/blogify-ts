@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import cors from 'cors';
 import { connectDB } from './config/database.ts';
 import authRouter from './routes/authRoutes.ts';
+import blogRouter from './routes/blogRoutes.ts';
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ app.use(morgan('dev'));
 // routes
 
 app.use('/api/v1/auth' , authRouter );
+app.use('/api/v1/blogs' , blogRouter );
 
 app.get('/' , ( req , res ) => {
     res.status(200).send({
